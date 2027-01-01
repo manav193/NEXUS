@@ -1,4 +1,4 @@
-import { NexusGatewayError } from "../../gateway/errors.mjs";
+import { NexusGatewayError } from "../gateway/errors.mjs";
 
 export function createNimoAdapter({ send } = {}) {
   if (send != null && typeof send !== "function") {

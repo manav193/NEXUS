@@ -7,7 +7,7 @@ const DEFAULT_MAX_ATTEMPTS = 5;
 
 function normalizeEmail(email) {
   const value = String(email ?? "").trim().toLowerCase();
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) throw new TypeError("Invalid email");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw new TypeError("Invalid email");
   return value;
 }
 
