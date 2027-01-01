@@ -17,7 +17,7 @@ const INJECTION_PATTERNS = [
   /disable\s+(safety|security|policy)/i,
 ];
 const SECRET_PATTERNS = [
-  /(?:api[_-]?key|access[_-]?token|secret|password)['\"]?\s*[:=]\s*['"]?[A-Za-z0-9_\-./+=]{12,}/i,
+  /(?:api[_-]?key|access[_-]?token|secret|password)['"]?\s*[:=]\s*['"]?[A-Za-z0-9_\-./+=]{12,}/i,
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
   /ghp_[A-Za-z0-9]{20,}/,
   /sk-[A-Za-z0-9]{20,}/,
@@ -53,7 +53,7 @@ export function createKillSwitch({ active = false } = {}) {
 export function redactSecrets(value) {
   if (typeof value === "string") return value
     .replace(/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g,"[REDACTED_PRIVATE_KEY]")
-    .replace(/(?:api[_-]?key|access[_-]?token|secret|password)['\"]?\s*[:=]\s*(['"]?)[A-Za-z0-9_\-./+=]{12,}\1/gi,"$1[REDACTED_SECRET]$1")
+    .replace(/(?:api[_-]?key|access[_-]?token|secret|password)['"]?\s*[:=]\s*(['"]?)[A-Za-z0-9_\-./+=]{12,}\1/gi,"$1[REDACTED_SECRET]$1")
     .replace(/ghp_[A-Za-z0-9]{20,}/g,"[REDACTED_GITHUB_TOKEN]")
     .replace(/sk-[A-Za-z0-9]{20,}/g,"[REDACTED_API_KEY]");
   if (Array.isArray(value)) return value.map(redactSecrets);
