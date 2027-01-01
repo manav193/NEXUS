@@ -13,7 +13,7 @@ test("email verification sends a six digit code without storing plaintext", asyn
 
   const challenge = await service.issue({ email: "USER@example.com" });
   assert.equal(sent.email, "user@example.com");
-  assert.match(sent.code, /^\\d{6}$/);
+  assert.match(sent.code, /^\d{6}$/);
   assert.equal(challenge.email, "user@example.com");
 
   const record = service;

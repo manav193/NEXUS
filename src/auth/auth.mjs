@@ -29,7 +29,7 @@ export function createPasswordCredential({ username, password } = {}) {
 }
 
 export function verifyPasswordCredential(password, credential) {
-  return verifyPassword(password, credential?.passwordHash ? credential : null);
+  return verifyPassword(password, credential?.passwordHash ?? null);
 }
 
 export function createMemoryAuthStore() {

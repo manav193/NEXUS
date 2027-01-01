@@ -4,7 +4,7 @@ const WEIGHTS=Object.freeze({
   [RiskSignal.NEW_IDENTITY]:20,[RiskSignal.NEW_DEVICE]:15,[RiskSignal.UNUSUAL_IP]:15,
   [RiskSignal.FAILED_LOGIN_VELOCITY]:20,[RiskSignal.REQUEST_VELOCITY]:25,
   [RiskSignal.SENSITIVE_ACTION]:30,[RiskSignal.SUSPICIOUS_INPUT]:30,
-  [RiskSignal.KNOWN_BAD_INDICATOR]:50,[RiskSignal.IMPOSSIBLE_TRAVEL]:25,
+  [RiskSignal.KNOWN_BAD_INDICATOR]:60,[RiskSignal.IMPOSSIBLE_TRAVEL]:25,
 });
 export function scoreRisk(signals=[]) {
   const unique=[...new Set(signals)];

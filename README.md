@@ -98,27 +98,13 @@ Agent / NIMO
 - Broken legacy export removed from the public entrypoint.
 - Version bumped to 0.2.0.
 
-## Integration stability
+### Phase 8 — Identity & Data Governance ✅
+- Provider-agnostic user identity model.
+- Per-resource ownership and tenant-style isolation boundary.
+- Data classification and purpose-scoped consent.
+- Explicit read/write/delete/export access operations.
+- Memory storage abstraction for deterministic tests.
 
-NEXUS is intentionally **contract-first**. NIMO-CORE, NIMO-KNOWLEDGE, NIMO-AUTOLAB, NIMO-WEB, ToolVerse, and other projects can evolve independently.
-
-Only the adapter contract should need to change when an external project changes its internal implementation. Do not import another project's internal modules into NEXUS core.
-
-## Security limitations
-
-NEXUS is a control layer, not a proof of safety. Prompt-injection and secret detection are heuristic signals. Production deployments should additionally use authenticated identities, durable approval storage, atomic one-time consumption, structured parameter validation, sandboxing, rate limits, secret managers, and independent security testing.
-
-## Non-goals
-
-NEXUS is not:
-- an LLM provider,
-- a replacement for application authorization,
-- a guarantee that malicious instructions can always be detected,
-- a system that executes destructive actions without explicit authorization.
-
-## License
-
-MIT\n### Phase 8 — Identity & Data Governance ✅\n- Provider-agnostic user identity model.\n- Per-resource ownership and tenant-style isolation boundary.\n- Data classification and purpose-scoped consent.\n- Explicit read/write/delete/export access operations.\n- Memory storage abstraction for deterministic tests.\n
 ### Phase 9 — Shared Authentication Foundation ✅
 - One NEXUS identity can be used across ecosystem applications.
 - Username normalization and password-derived credential storage.
@@ -141,16 +127,38 @@ MIT\n### Phase 8 — Identity & Data Governance ✅\n- Provider-agnostic user id
 - High-risk approval and critical-risk denial mapping.
 - Risk-engine regression tests and production roadmap.
 
-### Phase 13 — Email Verification & Storage Boundary 🔐
+### Phase 12 — Master QA & Regression Gate ✅
+- Full layer-by-layer QA matrix added.
+- Cross-layer security invariant tests added.
+- Stale NIMO integration path removed.
+- Current NIMO adapter/gateway contract verified.
+- Regression tests for cross-layer security invariants; `npm test` passes locally and in CI.
+
+### Phase 13 — Email Verification & Storage Boundary ✅
 - Six-digit email verification challenge with expiry, resend cooldown, and attempt limits.
 - OTP stored only as an HMAC digest; plaintext code is never persisted.
 - Provider-neutral email sender contract.
 - Durable account/session storage contract for production adapters.
 - Explicit user-data and secret-storage boundaries.
 
-### Phase 12 — Master QA & Regression Gate 🔍
-- Full layer-by-layer QA matrix added.
-- Cross-layer security invariant tests added.
-- Stale NIMO integration path removed.
-- Current NIMO adapter/gateway contract verified.
-- Runtime results intentionally delegated to GitHub Actions CI; no unverified pass claim.
+## Integration stability
+
+NEXUS is intentionally **contract-first**. NIMO-CORE, NIMO-KNOWLEDGE, NIMO-AUTOLAB, NIMO-WEB, ToolVerse, and other projects can evolve independently.
+
+Only the adapter contract should need to change when an external project changes its internal implementation. Do not import another project's internal modules into NEXUS core.
+
+## Security limitations
+
+NEXUS is a control layer, not a proof of safety. Prompt-injection and secret detection are heuristic signals. Production deployments should additionally use authenticated identities, durable approval storage, atomic one-time consumption, structured parameter validation, sandboxing, rate limits, secret managers, and independent security testing.
+
+## Non-goals
+
+NEXUS is not:
+- an LLM provider,
+- a replacement for application authorization,
+- a guarantee that malicious instructions can always be detected,
+- a system that executes destructive actions without explicit authorization.
+
+## License
+
+MIT
