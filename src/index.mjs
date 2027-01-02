@@ -22,3 +22,4 @@ export { evaluateRisk } from "./risk/engine.mjs";
 
 export { createEmailVerificationService, EmailVerificationDefaults } from "./auth/email-verification.mjs";
 export { AccountStorageContract, SessionStorageContract, UserDataStorageRules, assertStorageAdapter } from "./auth/storage-contract.mjs";
+export { createRateLimiter, RateLimitDefaults } from "./security/rate-limit.mjs";
