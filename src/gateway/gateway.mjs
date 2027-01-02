@@ -10,7 +10,7 @@ function emit(sink,event) { if(sink==null)return; if(typeof sink.append!=="funct
 export async function executeThroughGateway({
   action, policies=[], adapter, approval=false, approvalRequestId=null, approvalStore=null,
   auditSink=null, correlationId=randomUUID(), actor=action?.actor??"unknown", securityGuard=null,
-  policyVersion="unversioned",
+  rateLimiter=null, policyVersion="unversioned",
 }) {
   if(!action) throw new NexusGatewayError("Action is required","INVALID_ACTION");
   assertAdapter(adapter);
@@ -20,6 +20,17 @@ export async function executeThroughGateway({
     if(security.decision===Decision.DENY) {
       const blocked=createDecision({decision:Decision.DENY,risk:"CRITICAL",reasonCodes:security.reasonCodes,matchedPolicies:[],action});
       emit(auditSink,createAuditEvent({type:AuditEventType.BLOCKED,action,decision:blocked,correlationId,errorCode:security.reasonCodes[0]}));
+      return Object.freeze({executed:false,decision:blocked,result:null,correlationId});
+    }
+  }
+
+  if(rateLimiter) {
+    if(typeof rateLimiter.consume!=="function") throw new NexusGatewayError("Invalid rate limiter","INVALID_RATE_LIMITER");
+    const limitResult=rateLimiter.consume(action);
+    if(limitResult.allowed!==true) {
+      const reasonCodes=limitResult.reasonCodes?.length?limitResult.reasonCodes:["RATE_LIMIT_EXCEEDED"];
+      const blocked=createDecision({decision:Decision.DENY,risk:"HIGH",reasonCodes,matchedPolicies:[],action});
+      emit(auditSink,createAuditEvent({type:AuditEventType.BLOCKED,action,decision:blocked,correlationId,errorCode:reasonCodes[0]}));
       return Object.freeze({executed:false,decision:blocked,result:null,correlationId});
     }
   }
